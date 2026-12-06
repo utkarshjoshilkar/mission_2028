@@ -1,3 +1,25 @@
+# Mission 2028 — V3: detailed curriculum
+
+## Upgrade your existing Vercel deployment (no database reset)
+
+1. Open your current dashboard, wait until **Saved to cloud**, then export a JSON backup. Close other open dashboard tabs.
+2. Extract this archive. Copy the contents of `mission2028-cloud` over your existing Git repository (keep its `.git` directory and any local configuration). You may also replace only `public/index.html`, `public/style.css`, `public/script.js`, and add `public/curriculum.js` for a frontend-only upgrade.
+3. Commit and push to the same branch connected to Vercel. Wait for a successful deployment; reload the site. Do not create a new Supabase project, run a destructive reset, or change your environment variables.
+4. On the first successful load, the app expands matching original topics into detailed checklists and saves the upgraded workspace. Existing completed topics initialize all their subtasks as completed. Existing incomplete topics initialize new subtasks as incomplete. Renamed or custom topics are left intact with an empty checklist, and deleted topics are not recreated. Existing notes, logs, research topic, history and task IDs remain unchanged.
+5. Check the save status. Open Advanced Java and OOP and test a subtask on one device; refresh another device to confirm it syncs. Export a new backup. If there is a revision conflict, export the local backup before refreshing.
+
+The database schema and workspace version remain compatible with V2. The separate `curriculumVersion: 3` flag prevents regeneration of deleted steps. The optional updated API also supports newer `sb_secret_` keys under the existing environment variable name. Keep existing working keys until you are ready to migrate. The fixed shared password is weak; use a stronger `MISSION_PASSWORD` on publicly accessible deployments, and do not store confidential company data.
+
+## What's new
+
+- 21 months, 134 default topics, 676 actionable learning steps including research, admissions and product work.
+- Nested checklists, step-level cloud progress, add/edit/remove steps, search by step content, current-month focus and continue-studying navigation.
+- Parent completion controls all subtasks; completing every subtask completes the parent. Overall and month progress count individual steps (topics with no steps count as one). Research/admission/project badges count completed parent topics.
+- A responsive redesigned interface with light and dark mode.
+- Run `npm run check` for syntax, migration and backend tests. Live deployment and browser interaction must be checked manually.
+
+---
+
 # Mission Fall 2028 — cloud workspace
 
 Editable single-user roadmap, HTML/CSS/vanilla JavaScript, Vercel serverless Node.js API and Supabase PostgreSQL. No account creation or email login. One shared password (default `mission2028`) unlocks the dashboard; the API issues a 12-hour HttpOnly same-site cookie. The password is checked server-side; never add it or the database service-role key to public JavaScript. Keep the repository private and consider replacing the default with a stronger password before deployment. This small app does not implement distributed brute-force rate limiting, so use Vercel firewall/rate limiting if available. Anyone with the password can read, modify and delete the workspace. Do not store sensitive or company data.

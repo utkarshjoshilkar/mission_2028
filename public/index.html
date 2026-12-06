@@ -6,12 +6,13 @@
 <title>Mission 2028 | Engineering Roadmap</title>
 <link rel="stylesheet" href="style.css">
 <script src="data.js" defer></script>
+<script src="curriculum.js" defer></script>
 <script src="script.js" defer></script>
 </head>
 <body class="locked">
 <a class="skip" href="#main">Skip to content</a>
 <aside class="sidebar" id="sidebar">
-  <a class="brand" href="#overview"><span class="logo">M<span>.</span></span><span>MISSION 2028<small>PERSONAL ROADMAP</small></span></a>
+  <a class="brand" href="#overview"><span class="logo">M<span>.</span></span><span>MISSION 2028<small>LEARNING WORKSPACE</small></span></a>
   <div class="nav-label">WORKSPACE</div>
   <nav aria-label="Main navigation">
     <a href="#overview" class="nav-link active"><span>◈</span> Overview</a>
@@ -31,13 +32,14 @@
 <section id="account" class="section"><div class="panel lock-panel"><div class="eyebrow">PRIVATE WORKSPACE</div><h2>Unlock Mission 2028</h2><p>No account required. Enter your shared password to access your cloud roadmap.</p><p id="cloudMessage" class="muted" role="status"></p><form id="loginForm"><label>Password<input type="password" id="password" required autocomplete="current-password"></label><button class="primary-btn" type="submit">Unlock dashboard</button></form></div></section>
 <section id="overview" class="section">
   <div class="eyebrow">YOUR ENGINEERING JOURNEY <span>DEC 2026 — AUG 2028</span></div>
-  <div class="hero"><div><h1>Build skills.<br><em>Build your future.</em></h1><p>One roadmap for deep software engineering, AI, original research and a competitive MS in Computer Science application.</p><a class="primary-btn" href="#timeline">Explore roadmap <span>↓</span></a></div><div class="hero-graphic" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="hero-core">2028<span>FALL INTAKE</span></div><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div></div>
+  <div class="hero"><div><h1>Your next chapter.<br><em>Built one step at a time.</em></h1><p>One roadmap for deep software engineering, AI, original research and a competitive MS in Computer Science application.</p><a class="primary-btn" href="#timeline">Explore roadmap <span>↓</span></a></div><div class="hero-graphic" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="hero-core">2028<span>FALL INTAKE</span></div><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div></div>
   <div class="stat-grid"><article class="stat"><span>Overall progress</span><strong id="overallPct">0%</strong><div class="bar"><i id="overallBar"></i></div><small id="overallCount">0 tasks completed</small></article><article class="stat"><span>Study runway</span><strong>21 <small>months</small></strong><small>Dec 2026 – Aug 2028</small></article><article class="stat"><span>Profile-ready target</span><strong>Nov '27</strong><small id="countdown">Application preparation</small></article><article class="stat"><span>Research objective</span><strong id="researchStat">0/0</strong><small>Research milestones complete</small></article></div>
+  <div class="focus-card" id="focusCard"></div>
   <div class="section-heading"><div><div class="eyebrow">LEARNING TRACKS</div><h2>Five pillars of growth</h2></div><span class="muted">Track progress across all areas</span></div>
   <div class="track-grid" id="trackGrid"></div>
 </section>
-<section class="section" id="timeline"><div class="section-heading"><div><div class="eyebrow">01 / EXECUTION</div><h2>Month-by-month roadmap</h2><p>One primary focus each month. Research, fundamentals and English continue in parallel.</p></div></div>
-  <div class="toolbar"><label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search technologies or tasks…" aria-label="Search roadmap"></label><select id="trackFilter" aria-label="Filter by learning track"><option value="all">All tracks</option></select><select id="statusFilter" aria-label="Filter by progress"><option value="all">All progress</option><option value="todo">Not completed</option><option value="done">Completed</option></select><button class="outline-btn" id="expandBtn">Expand all</button></div>
+<section class="section" id="timeline"><div class="section-heading"><div><div class="eyebrow">01 / EXECUTION</div><h2>Month-by-month roadmap</h2><p>Open any topic to see its detailed learning steps. Check them individually, or complete a whole topic at once.</p></div></div>
+  <div class="toolbar"><label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search topics or learning steps…" aria-label="Search roadmap"></label><select id="trackFilter" aria-label="Filter by learning track"><option value="all">All tracks</option></select><select id="statusFilter" aria-label="Filter by progress"><option value="all">All progress</option><option value="todo">Not completed</option><option value="done">Completed</option></select><button class="outline-btn" id="expandBtn">Expand months</button><button class="outline-btn" id="openTopicsBtn">Expand steps</button></div>
   <div class="toolbar"><button class="outline-btn" data-add="month">+ Add month</button></div><div id="timelineList" class="timeline"></div><p id="emptyState" class="empty" hidden>No tasks match your filters.</p>
 </section>
 <section class="section" id="stack"><div class="section-heading"><div><div class="eyebrow">02 / TECHNICAL DEPTH</div><h2>Technology priorities</h2><p>Understand the concept behind every tool; do not collect frameworks.</p></div></div><div class="toolbar"><button class="outline-btn" data-add="tech">+ Add technology</button></div><div class="table-wrap"><table><thead><tr><th>Technology / subject</th><th>Priority</th><th>When</th><th>Why it matters</th><th>Actions</th></tr></thead><tbody id="stackRows"></tbody></table></div><div class="note"><strong>Defer for now:</strong> Go, Rust, multiple clouds, extra frontend frameworks and advanced orchestration until your core stack is strong. Kubernetes and Terraform are later-stage skills, not prerequisites to shipping a product.</div></section>

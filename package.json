@@ -1,1 +1,1 @@
-{"name":"mission2028-cloud","version":"2.0.0","private":true,"scripts":{"dev":"vercel dev","check":"node --check public/script.js && node --check api/workspace.js && node --test tests/*.test.js"},"engines":{"node":">=20"}}
+{"name":"mission2028-cloud","version":"3.0.0","private":true,"scripts":{"dev":"vercel dev","check":"node --check public/curriculum.js && node --check public/script.js && node --check api/workspace.js && node --test tests/*.test.js"},"engines":{"node":">=20"}}
